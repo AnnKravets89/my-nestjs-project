@@ -7,6 +7,7 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { ArticlesService } from './articles.service';
 import { CreateArticleDto } from './dto/create-article.dto';
@@ -16,6 +17,7 @@ import { UpdateArticleDto } from './dto/update-article.dto';
 export class ArticlesController {
   constructor(private readonly usersService: ArticlesService) {}
 
+  @ApiBearerAuth()
   @Post()
   create(@Body() dto: CreateArticleDto) {
     return this.usersService.create(dto);
@@ -31,6 +33,7 @@ export class ArticlesController {
     return this.usersService.findOne(+id);
   }
 
+  @ApiBearerAuth()
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateUserDto: UpdateArticleDto) {
     return this.usersService.update(+id, updateUserDto);

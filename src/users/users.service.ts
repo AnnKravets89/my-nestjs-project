@@ -1,12 +1,13 @@
 import { Injectable } from '@nestjs/common';
 
-import { CreateUserDto } from './dto/create-user.dto';
-import { UpdateUserDto } from './dto/update-user.dto';
+import { CreateUserDto } from './dto/req/create-user.req.dto';
+import { UpdateUserDto } from './dto/req/update-user.req.dto';
+import { UserResDto } from './dto/res/user.res.dto';
 
 @Injectable()
 export class UsersService {
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+  async create(createUserDto: CreateUserDto): Promise<UserResDto> {
+    return {} as UserResDto;
   }
 
   findAll() {
