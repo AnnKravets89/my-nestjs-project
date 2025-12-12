@@ -8,11 +8,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import {
-  ApiForbiddenResponse,
-  ApiNotFoundResponse,
-  ApiOkResponse,
-} from '@nestjs/swagger';
+import { ApiBearerAuth, ApiConflictResponse } from '@nestjs/swagger';
 
 import { CreateUserDto } from './dto/req/create-user.req.dto';
 import { UpdateUserDto } from './dto/req/update-user.req.dto';
@@ -24,9 +20,8 @@ import { UsersService } from './users.service';
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  @ApiOkResponse({ description: 'User successfully created' })
-  @ApiForbiddenResponse({ description: 'Forbidden' })
-  @ApiNotFoundResponse({ description: 'User not found' })
+  @ApiBearerAuth()
+  @ApiConflictResponse({ description: 'Conflict' })
   @Post()
   async create(@Body() createUserDto: CreateUserDto): Promise<UserResDto> {
     return await this.usersService.create(createUserDto);
