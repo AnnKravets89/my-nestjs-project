@@ -10,10 +10,10 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiConflictResponse } from '@nestjs/swagger';
 
-import { CreateUserDto } from './dto/req/create-user.req.dto';
-import { UpdateUserDto } from './dto/req/update-user.req.dto';
-import { UserListDto } from './dto/req/user-list.req.dto';
-import { UserResDto } from './dto/res/user.res.dto';
+import { CreateUserDto } from './models/dto/req/create-user.req.dto';
+import { UpdateUserDto } from './models/dto/req/update-user.req.dto';
+import { UserListDto } from './models/dto/req/user-list.req.dto';
+import { UserResDto } from './models/dto/res/user.res.dto';
 import { UsersService } from './users.service';
 
 @Controller('users')

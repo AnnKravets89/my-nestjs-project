@@ -6,6 +6,9 @@ export class CreateUserDto extends PickType(UserBaseReqDto, [
   'name',
   'age',
   'email',
+  'phone',
   'password',
-  'role',
+  'gender',
+  'isStudent',
+  'cars',
 ]) {}
