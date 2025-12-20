@@ -1,12 +1,18 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 
-import { CreateUserDto } from './models/dto/req/create-user.req.dto';
-import { UpdateUserDto } from './models/dto/req/update-user.req.dto';
-import { UserResDto } from './models/dto/res/user.res.dto';
+import { AppConfig, Config } from '../../../configs/config.type';
+import { CreateUserDto } from '../models/dto/req/create-user.req.dto';
+import { UpdateUserDto } from '../models/dto/req/update-user.req.dto';
+import { UserResDto } from '../models/dto/res/user.res.dto';
 
 @Injectable()
 export class UsersService {
+  constructor(private readonly configService: ConfigService<Config>) {}
+
   async create(createUserDto: CreateUserDto): Promise<UserResDto> {
+    const appConfig = this.configService.getOrThrow<AppConfig>('app');
+    console.log(appConfig);
     return {} as UserResDto;
   }
 

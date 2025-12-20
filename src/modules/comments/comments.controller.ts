@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
 
-import { CommentsService } from './comments.service';
-import { CreateCommentDto } from './dto/create-comment.dto';
+import { CreateCommentDto } from './models/dto/create-comment.dto';
+import { CommentsService } from './services/comments.service';
 
 @Controller('comments')
 export class CommentsController {
